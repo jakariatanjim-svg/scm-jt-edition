@@ -1,4 +1,3 @@
-
 // ==WindhawkMod==
 // @id              special-context-menu-jt
 // @name            Special Context Menu + JT Edition
@@ -6,26 +5,52 @@
 // @version         1.0.0
 // @author          Jakaria Tanjim
 // @github          https://github.com/jakariatanjim-svg
+// @homepage        https://github.com/jakariatanjim-svg/scm-jt-edition
 // @include         explorer.exe
 // @architecture    x86-64
 // ==/WindhawkMod==
 
 // ==WindhawkModReadme==
 /*
-# Special Context Menu + JT Edition
+# SCM JT Edition
 
-A unified context menu experience for Windows 11 and Nilesoft Shell.
+## Special Context Menu + JT Edition
 
-Features:
-- Opens the full context menu without clicking "Show More Options".
-- Automatically enables Left Shift during Explorer right-click.
-- Reveals Nilesoft Shell entries that require the Shift key.
-- No need to physically hold Left Shift.
+**One right-click. Everything visible.**
 
-The synthetic Shift press is temporary and is released
-automatically after the context menu is opened.
+A Windows 11 Explorer enhancement that brings the full context menu forward
+without extra clicks or keyboard shortcuts.
 
-Requires Nilesoft Shell for its custom menu features.
+### Features
+
+- **Full context menu:** bypasses the Windows 11 modern-menu presenter so the
+  classic/extended context menu can be shown directly.
+- **Nilesoft Shell support:** automatically simulates Left Shift during an
+  Explorer right-click so menu entries configured to require Shift can appear.
+- **No extra steps:** no need to choose "Show More Options" or physically hold
+  Left Shift.
+- **Optional Shift automation:** Automatic Left Shift can be disabled in the
+  Windhawk mod settings.
+
+### Requirements
+
+- Windows 11, 64-bit.
+- Windhawk.
+- Nilesoft Shell for its custom menu entries.
+
+### Settings
+
+- **Automatic Left Shift** — temporarily simulates Left Shift for Explorer
+  right-clicks. Enabled by default.
+
+### Notes
+
+Some Windows Explorer hooks use undocumented internal interfaces and may need
+updates after major Windows updates. The Explorer tree mini-menu hook is
+best-effort; availability can vary between Windows builds.
+
+Project: https://github.com/jakariatanjim-svg/scm-jt-edition
+Author: Jakaria Tanjim
 */
 // ==/WindhawkModReadme==
 
@@ -586,7 +611,7 @@ void StopMouseHook() {
 
 BOOL Wh_ModInit() {
     Wh_Log(L"======================================");
-    Wh_Log(L"Special Context Menu + JT Edition");
+    Wh_Log(L"SCM JT Edition - Special Context Menu");
     Wh_Log(L"Version 1.0.0");
     Wh_Log(L"======================================");
 
@@ -639,18 +664,18 @@ BOOL Wh_ModInit() {
         return FALSE;
     }
 
-    Wh_Log(L"Special Context Menu initialized successfully");
+    Wh_Log(L"SCM JT Edition initialized successfully");
 
     return TRUE;
 }
 
 void Wh_ModUninit() {
-    Wh_Log(L"Unloading Special Context Menu");
+    Wh_Log(L"Unloading SCM JT Edition");
 
     // Remove the global mouse hook before unloading.
     StopMouseHook();
 
-    Wh_Log(L"Special Context Menu unloaded");
+    Wh_Log(L"SCM JT Edition unloaded");
 }
 
 void Wh_ModSettingsChanged() {
